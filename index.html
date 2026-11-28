@@ -64,6 +64,9 @@
 .instal{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;font-size:14px;line-height:1.5}
 .instal svg{width:22px;height:22px;flex:none}
 .single-card .instal{margin-top:14px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.form-consent{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.form-consent a{color:inherit}
 </style>
 <script type="application/ld+json">
 {
@@ -186,8 +189,18 @@
  ]
 }
 </script>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(114746710,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/114746710" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
 </svg>
@@ -587,8 +600,10 @@
       <label for="f-name">Как к Вам обращаться<input id="f-name" name="name" autocomplete="given-name" required></label>
       <label for="f-contact">Telegram или телефон<input id="f-contact" name="contact" required placeholder="@username"></label>
       <label for="f-msg">С чем хотите разобраться (необязательно)<textarea id="f-msg" name="msg"></textarea></label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn solid" type="submit">Записаться на бесплатный разбор <svg><use href="#i-arrow"/></svg></button>
       <p class="form-note">Бесплатно · онлайн · без обязательств продолжать. Отвечу лично в Telegram.</p>
+      <p class="form-consent">Нажимая кнопку, Вы соглашаетесь с <a href="privacy/">политикой конфиденциальности</a> и на обработку персональных данных.</p>
       <div class="done" id="done" hidden></div>
     </form>
   </div>

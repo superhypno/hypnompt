@@ -30,17 +30,36 @@
 })();
 
 (function(){
+  /* Куда отправлять заявки: адрес веб-приложения Google Apps Script, которое пересылает их в Telegram-бота.
+     Пока адрес пустой, форма копирует текст заявки и предлагает отправить его в Telegram вручную. */
+  var FORM_ENDPOINT='';
   var f=document.getElementById('f'), done=document.getElementById('done');
   if(f) f.addEventListener('submit',function(e){
     e.preventDefault();
     var el=f.elements, n=el['name'].value.trim(), c=el['contact'].value.trim(), m=el['msg'].value.trim();
+    if(el['website']&&el['website'].value){return;}
     if(!n||!c){done.hidden=false;done.innerHTML='Заполните имя и контакт, чтобы я мог ответить.';return;}
     var text='Заявка на диагностику\nИмя: '+n+'\nКонтакт: '+c+(m?'\nЗапрос: '+m:'');
-    function show(copied){
+    var btn=f.querySelector('button[type=submit]');
+    function goal(){try{window.ym&&ym(114746710,'reachGoal','lead');}catch(_){}}
+    function manual(copied){
       done.hidden=false;
       done.innerHTML=(copied?'<b>Текст заявки скопирован.</b> ':'')+'Отправьте его в Telegram: <a href="https://t.me/avstarpro" target="_blank" rel="noopener">@avstarpro</a>. Я отвечу лично.';
     }
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){show(true)},function(){show(false)});}else{show(false);}
+    function fallback(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){manual(true)},function(){manual(false)});}else{manual(false);}
+    }
+    if(!FORM_ENDPOINT){goal();fallback();return;}
+    if(btn){btn.disabled=true;}
+    fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({name:n,contact:c,msg:m,page:location.href})})
+    .then(function(){
+      goal(); f.reset();
+      done.hidden=false;
+      done.innerHTML='<b>Заявка отправлена.</b> Я напишу Вам в ближайшее время. Если удобнее, можно сразу написать мне в Telegram: <a href="https://t.me/avstarpro" target="_blank" rel="noopener">@avstarpro</a>.';
+    })
+    .catch(fallback)
+    .then(function(){if(btn){btn.disabled=false;}});
   });
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
   document.documentElement.classList.add('js');

@@ -32,7 +32,7 @@
 (function(){
   /* Куда отправлять заявки: адрес веб-приложения Google Apps Script, которое пересылает их в Telegram-бота.
      Пока адрес пустой, форма копирует текст заявки и предлагает отправить его в Telegram вручную. */
-  var FORM_ENDPOINT='';
+  var FORM_ENDPOINT='https://script.google.com/macros/s/AKfycbxY9mEW9Ezio0hneFKxA4r4Wh1ExGivR-jajdM4_4TbY_iTauDxnH_VMqcAtjgL5c5P/exec';
   var f=document.getElementById('f'), done=document.getElementById('done');
   if(f) f.addEventListener('submit',function(e){
     e.preventDefault();

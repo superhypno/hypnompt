@@ -47,7 +47,7 @@
       done.innerHTML=(copied?'<b>Текст заявки скопирован.</b> ':'')+'Отправьте его в Telegram: <a href="https://t.me/avstarpro" target="_blank" rel="noopener">@avstarpro</a>. Я отвечу лично.';
     }
     function fallback(){
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){manual(true)},function(){manual(false)});}else{manual(false);}
+      var shown=false;function once(c){if(!shown){shown=true;manual(c);}}setTimeout(function(){once(false)},1500);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){once(true)},function(){once(false)});}else{once(false);}
     }
     if(!FORM_ENDPOINT){goal();fallback();return;}
     if(btn){btn.disabled=true;}
